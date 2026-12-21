@@ -424,6 +424,7 @@
         <span id="toastMessage"></span>
     </div>
 
+    <script src="../js/sessions.js"></script>
     <script>
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
@@ -765,6 +766,24 @@
                 setTimeout(() => toast.classList.remove('active'), 3000);
             }
         }
+
+        PTSessions.init({
+            tool: 'transliterate',
+            getState: () => ({
+                text: typingArea.value,
+                enabled: transliterationEnabled,
+                caret: typingArea.selectionStart
+            }),
+            setState: (s) => {
+                if (!s) return;
+                if (typeof s.enabled === 'boolean' && s.enabled !== transliterationEnabled) toggleMode();
+                if (typingArea.value !== (s.text || '')) typingArea.value = s.text || '';
+                if (typeof s.caret === 'number') { try { typingArea.selectionStart = typingArea.selectionEnd = s.caret; } catch (e) {} }
+                lastEnglishWord = '';
+                updateStats();
+            },
+            preview: (s) => (s.text || '').replace(/\s+/g, ' ').trim()
+        });
     </script>
 
     <!-- Hit Counter -->

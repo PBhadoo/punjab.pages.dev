@@ -242,6 +242,7 @@
     <!-- Conversion engine from typingbaba.com -->
     <script src="punjabi-converter.js"></script>
 
+    <script src="../js/sessions.js"></script>
     <script>
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
@@ -408,6 +409,23 @@
 
         // Initialize font preview
         updateFontPreview();
+
+        PTSessions.init({
+            tool: 'font-converter',
+            getState: () => ({
+                from: document.getElementById('_from').value,
+                to: document.getElementById('_to').value,
+                text: document.getElementById('_text_in').value
+            }),
+            setState: (s) => {
+                if (!s) return;
+                if (s.from) document.getElementById('_from').value = s.from;
+                if (s.to) document.getElementById('_to').value = s.to;
+                document.getElementById('_text_in').value = s.text || '';
+                updateFontPreview();
+            },
+            preview: (s) => (s.text || '').replace(/\s+/g, ' ').trim()
+        });
     </script>
 
     <div style="text-align:center;padding:20px 0;">
